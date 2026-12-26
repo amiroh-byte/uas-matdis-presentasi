@@ -120,19 +120,19 @@
       <h1>Laporan &amp; Ringkasan Presentasi</h1>
       <p class="meta">
         Nama: <strong>Amiroh Salsabila</strong> · NIM: <strong>2510063</strong> ·
-        Program Studi: <strong>Teknik Informatika</strong> · Modul: <strong>W1 &amp; P3</strong>
+        Jalur A Perorangan · STMIK Antar Bangsa · Modul: <strong>W1 &amp; P3</strong>
       </p>
       <p>
-        Portofolio perorangan ini merangkum implementasi Python berbasis <code>unittest</code>,
-        pencocokan hitung tangan, analisis sensitivitas, serta keterbatasan modul pohon biner dan logika proposisi.
+        Ringkasan visualisasi implementasi Python (<code>src/pohon_biner.py</code> dan <code>src/proposisi.py</code>)
+        beserta pengujian <code>unittest</code> dan pencocokan hitung tangan untuk keperluan presentasi/sidang.
       </p>
-      <a class="btn" href="https://github.com/amiroh-byte" target="_blank" rel="noopener">Buka Repositori GitHub</a>
+      <a class="btn" href="https://github.com/amiroh-byte" target="_blank" rel="noopener">Buka Profil GitHub</a>
     </section>
 
     <section id="w1">
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div>
-          <h2 style="margin:0;">Modul W1 — Pohon Biner Interaktif</h2>
+          <h2 style="margin:0;">Modul W1 — Pohon Biner (<code>src/pohon_biner.py</code>)</h2>
           <div class="meta" id="tree-mode-label">Preorder (Akar → Kiri → Kanan)</div>
         </div>
         <span style="background:#0b1220;border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:0.85rem;color:#7dd3fc;">
@@ -158,12 +158,15 @@
       </div>
 
       <div style="background:#f8fafc;color:#0f172a;border-radius:12px;padding:12px;overflow-x:auto;">
-        <svg id="tree-svg" viewBox="0 0 920 430" style="width:100%;min-width:680px;height:auto;display:block;"></svg>
+        <svg id="tree-svg" viewBox="0 0 920 420" style="width:100%;min-width:680px;height:auto;display:block;"></svg>
       </div>
 
       <p class="meta" style="margin-top:10px;">
         Urutan kunjungan: <code id="visit-order">-</code>
       </p>
+      <pre>Preorder  : [50, 30, 20, 10, 25, 40, 35, 70, 60, 80, 75]
+Inorder   : [10, 20, 25, 30, 35, 40, 50, 60, 70, 75, 80]
+Postorder : [10, 25, 20, 35, 40, 30, 60, 75, 80, 70, 50]</pre>
     </section>
 
     <section id="p3">
@@ -180,7 +183,7 @@
           <tr><td>4</td><td>False</td><td>False</td><td>True</td><td>True</td><td>Cocok</td></tr>
         </tbody>
       </table>
-      <p class="meta">Catatan demo: Hukum De Morgan (<code>-(p /\ q) == (-p / -q)</code>) bernilai <code>True</code>, tautologi, dan kontradiksi terverifikasi.</p>
+      <p class="meta">Catatan demo: Hukum De Morgan, tautologi, dan kontradiksi terverifikasi sesuai pengujian.</p>
     </section>
 
     <section id="analisis">
@@ -195,34 +198,34 @@
 
   <script>
     const nodes = [
-      { id: 50, label: "Gudang Induk",   x: 460, y: 55,  parent: null },
-      { id: 25, label: "Barang Kering",  x: 250, y: 155, parent: 50 },
-      { id: 75, label: "Barang Dingin",  x: 670, y: 155, parent: 50 },
-      { id: 12, label: "Beras & Biji",   x: 140, y: 255, parent: 25 },
-      { id: 35, label: "Kemasan Kaleng", x: 350, y: 255, parent: 25 },
-      { id: 60, label: "Produk Susu",    x: 560, y: 255, parent: 75 },
-      { id: 88, label: "Daging Beku",    x: 780, y: 255, parent: 75 },
-      { id:  8, label: "Karung Beras",   x:  80, y: 365, parent: 12 },
-      { id: 30, label: "Sarden Kaleng",  x: 310, y: 365, parent: 35 },
-      { id: 68, label: "Keju Olahan",    x: 610, y: 365, parent: 60 },
-      { id: 95, label: "Ikan Beku",      x: 840, y: 365, parent: 88 }
+      { id: 50, role: "Akar",       x: 460, y: 55,  parent: null },
+      { id: 30, role: "Kiri",       x: 250, y: 155, parent: 50 },
+      { id: 70, role: "Kanan",      x: 670, y: 155, parent: 50 },
+      { id: 20, role: "Level 2",    x: 145, y: 255, parent: 30 },
+      { id: 40, role: "Level 2",    x: 355, y: 255, parent: 30 },
+      { id: 60, role: "Level 2",    x: 565, y: 255, parent: 70 },
+      { id: 80, role: "Level 2",    x: 775, y: 255, parent: 70 },
+      { id: 10, role: "Daun (L3)",  x:  90, y: 355, parent: 20 },
+      { id: 25, role: "Daun (L3)",  x: 205, y: 355, parent: 20 },
+      { id: 35, role: "Daun (L3)",  x: 355, y: 355, parent: 40 },
+      { id: 75, role: "Daun (L3)",  x: 775, y: 355, parent: 80 }
     ];
 
     const childrenMap = {
-      50: [25, 75],
-      25: [12, 35],
-      75: [60, 88],
-      12: [8],
-      35: [30],
-      60: [68],
-      88: [95],
-      8: [], 30: [], 68: [], 95: []
+      50: [30, 70],
+      30: [20, 40],
+      70: [60, 80],
+      20: [10, 25],
+      40: [35],
+      60: [],
+      80: [75],
+      10: [], 25: [], 35: [], 75: []
     };
 
     function getOrder(mode) {
       const res = [];
       function dfs(id) {
-        if (!id) return;
+        if (id === undefined || id === null) return;
         const [left, right] = childrenMap[id] || [];
         if (mode === "preorder") res.push(id);
         dfs(left);
@@ -287,7 +290,7 @@
           <g>
             <circle cx="${n.x}" cy="${n.y}" r="25" fill="${fill}" stroke="${stroke}" stroke-width="3.5" />
             <text x="${n.x}" y="${n.y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">${n.id}</text>
-            <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" font-size="12" fill="#334155">${n.label}</text>
+            <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" font-size="12" fill="#334155">${n.role}</text>
           </g>
         `;
       }
