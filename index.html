@@ -33,6 +33,7 @@
       gap: 12px;
       justify-content: space-between;
       align-items: center;
+      z-index: 10;
     }
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
     nav a {
@@ -44,7 +45,7 @@
       font-size: 0.9rem;
     }
     nav a:hover { color: var(--text); border-color: var(--border); }
-    main { max-width: 960px; margin: 28px auto; padding: 0 18px 60px; }
+    main { max-width: 980px; margin: 28px auto; padding: 0 18px 60px; }
     section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -75,7 +76,6 @@
       text-align: left;
     }
     th { background: #0b1220; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .btn {
       display: inline-block;
       margin-top: 10px;
@@ -85,6 +85,22 @@
       color: #0f172a;
       font-weight: 600;
       text-decoration: none;
+    }
+    .ctrl-btn, .ctrl-select {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover, .ctrl-select:hover { border-color: var(--accent); }
+    .ctrl-btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -114,15 +130,40 @@
     </section>
 
     <section id="w1">
-      <h2>Modul W1 — Pohon Biner (<code>src/pohon_biner.py</code>)</h2>
-      <div class="grid">
-        <div><strong>Jumlah Simpul:</strong> 11</div>
-        <div><strong>Tinggi Pohon:</strong> 3</div>
-        <div><strong>Akar:</strong> 50</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">Modul W1 — Pohon Biner Interaktif</h2>
+          <div class="meta" id="tree-mode-label">Preorder (Akar → Kiri → Kanan)</div>
+        </div>
+        <span style="background:#0b1220;border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:0.85rem;color:#7dd3fc;">
+          Akar: 50 · Tinggi: 3 · 11 Simpul
+        </span>
       </div>
-      <pre>Preorder  : [50, 30, 20, 10, 25, 40, 35, 70, 60, 80, 75]
-Inorder   : [10, 20, 25, 30, 35, 40, 50, 60, 70, 75, 80]
-Postorder : [10, 25, 20, 35, 40, 30, 60, 75, 80, 70, 50]</pre>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#0b1220;border:1px solid var(--border);padding:10px 12px;border-radius:10px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btn-reset" class="ctrl-btn">Reset</button>
+          <button type="button" id="btn-prev" class="ctrl-btn">◀ Prev</button>
+          <button type="button" id="btn-play" class="ctrl-btn primary">▶ Putar</button>
+          <button type="button" id="btn-next" class="ctrl-btn">Next ▶</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <select id="traversal-mode" class="ctrl-select" aria-label="Mode Traversal">
+            <option value="preorder">Preorder</option>
+            <option value="inorder">Inorder</option>
+            <option value="postorder">Postorder</option>
+          </select>
+          <strong id="step-counter" style="color:#7dd3fc;font-size:0.9rem;">Langkah 0 / 11</strong>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc;color:#0f172a;border-radius:12px;padding:12px;overflow-x:auto;">
+        <svg id="tree-svg" viewBox="0 0 920 430" style="width:100%;min-width:680px;height:auto;display:block;"></svg>
+      </div>
+
+      <p class="meta" style="margin-top:10px;">
+        Urutan kunjungan: <code id="visit-order">-</code>
+      </p>
     </section>
 
     <section id="p3">
@@ -151,5 +192,139 @@ Postorder : [10, 25, 20, 35, 40, 30, 60, 75, 80, 70, 50]</pre>
       </ul>
     </section>
   </main>
+
+  <script>
+    const nodes = [
+      { id: 50, label: "Gudang Induk",   x: 460, y: 55,  parent: null },
+      { id: 25, label: "Barang Kering",  x: 250, y: 155, parent: 50 },
+      { id: 75, label: "Barang Dingin",  x: 670, y: 155, parent: 50 },
+      { id: 12, label: "Beras & Biji",   x: 140, y: 255, parent: 25 },
+      { id: 35, label: "Kemasan Kaleng", x: 350, y: 255, parent: 25 },
+      { id: 60, label: "Produk Susu",    x: 560, y: 255, parent: 75 },
+      { id: 88, label: "Daging Beku",    x: 780, y: 255, parent: 75 },
+      { id:  8, label: "Karung Beras",   x:  80, y: 365, parent: 12 },
+      { id: 30, label: "Sarden Kaleng",  x: 310, y: 365, parent: 35 },
+      { id: 68, label: "Keju Olahan",    x: 610, y: 365, parent: 60 },
+      { id: 95, label: "Ikan Beku",      x: 840, y: 365, parent: 88 }
+    ];
+
+    const childrenMap = {
+      50: [25, 75],
+      25: [12, 35],
+      75: [60, 88],
+      12: [8],
+      35: [30],
+      60: [68],
+      88: [95],
+      8: [], 30: [], 68: [], 95: []
+    };
+
+    function getOrder(mode) {
+      const res = [];
+      function dfs(id) {
+        if (!id) return;
+        const [left, right] = childrenMap[id] || [];
+        if (mode === "preorder") res.push(id);
+        dfs(left);
+        if (mode === "inorder") res.push(id);
+        dfs(right);
+        if (mode === "postorder") res.push(id);
+      }
+      dfs(50);
+      return res;
+    }
+
+    const modeTitles = {
+      preorder: "Preorder (Akar → Kiri → Kanan)",
+      inorder: "Inorder (Kiri → Akar → Kanan)",
+      postorder: "Postorder (Kiri → Kanan → Akar)"
+    };
+
+    let mode = "preorder";
+    let step = 0;
+    let timer = null;
+
+    const svg = document.getElementById("tree-svg");
+    const modeSelect = document.getElementById("traversal-mode");
+    const modeLabel = document.getElementById("tree-mode-label");
+    const stepCounter = document.getElementById("step-counter");
+    const visitOrderEl = document.getElementById("visit-order");
+    const playBtn = document.getElementById("btn-play");
+
+    function stopPlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        playBtn.textContent = "▶ Putar";
+      }
+    }
+
+    function render() {
+      const order = getOrder(mode);
+      const visited = new Set(order.slice(0, step));
+      const active = step > 0 ? order[step - 1] : null;
+
+      modeLabel.textContent = modeTitles[mode];
+      stepCounter.textContent = `Langkah ${step} / ${order.length}`;
+      visitOrderEl.textContent = step === 0 ? "-" : `[${order.slice(0, step).join(", ")}]`;
+
+      const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+      let edgesHtml = "";
+      for (const n of nodes) {
+        if (n.parent !== null) {
+          const p = byId[n.parent];
+          edgesHtml += `<line x1="${p.x}" y1="${p.y}" x2="${n.x}" y2="${n.y}" stroke="#94a3b8" stroke-width="3" />`;
+        }
+      }
+
+      let nodesHtml = "";
+      for (const n of nodes) {
+        const isActive = n.id === active;
+        const isVisited = visited.has(n.id);
+        const fill = isActive ? "#dbeafe" : isVisited ? "#dcfce7" : "#ffffff";
+        const stroke = isActive ? "#2563eb" : isVisited ? "#16a34a" : "#334155";
+        nodesHtml += `
+          <g>
+            <circle cx="${n.x}" cy="${n.y}" r="25" fill="${fill}" stroke="${stroke}" stroke-width="3.5" />
+            <text x="${n.x}" y="${n.y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">${n.id}</text>
+            <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" font-size="12" fill="#334155">${n.label}</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = edgesHtml + nodesHtml;
+    }
+
+    document.getElementById("btn-reset").addEventListener("click", () => { stopPlay(); step = 0; render(); });
+    document.getElementById("btn-prev").addEventListener("click", () => { stopPlay(); step = Math.max(0, step - 1); render(); });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopPlay();
+      step = Math.min(getOrder(mode).length, step + 1);
+      render();
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (timer) { stopPlay(); return; }
+      if (step >= getOrder(mode).length) step = 0;
+      playBtn.textContent = "❚❚ Jeda";
+      timer = setInterval(() => {
+        if (step < getOrder(mode).length) {
+          step += 1;
+          render();
+        } else {
+          stopPlay();
+        }
+      }, 750);
+    });
+
+    modeSelect.addEventListener("change", (e) => {
+      stopPlay();
+      mode = e.target.value;
+      step = 0;
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
