@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UAS Matematika Diskrit — W1 & P3</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    nav a:hover { color: var(--text); border-color: var(--border); }
+    main { max-width: 960px; margin: 28px auto; padding: 0 18px 60px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    code, pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+      color: #7dd3fc;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    pre { padding: 12px; overflow-x: auto; color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #0b1220; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>UAS Matematika Diskrit · Jalur A</strong>
+    <nav>
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#w1">W1 Pohon Biner</a>
+      <a href="#p3">P3 Logika</a>
+      <a href="#analisis">Analisis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ringkasan">
+      <h1>Laporan &amp; Ringkasan Presentasi</h1>
+      <p class="meta">
+        Nama: <strong>Amiroh Salsabila</strong> · NIM: <strong>2510063</strong> ·
+        Program Studi: <strong>Teknik Informatika</strong> · Modul: <strong>W1 &amp; P3</strong>
+      </p>
+      <p>
+        Portofolio perorangan ini merangkum implementasi Python berbasis <code>unittest</code>,
+        pencocokan hitung tangan, analisis sensitivitas, serta keterbatasan modul pohon biner dan logika proposisi.
+      </p>
+      <a class="btn" href="https://github.com/amiroh-byte" target="_blank" rel="noopener">Buka Repositori GitHub</a>
+    </section>
+
+    <section id="w1">
+      <h2>Modul W1 — Pohon Biner (<code>src/pohon_biner.py</code>)</h2>
+      <div class="grid">
+        <div><strong>Jumlah Simpul:</strong> 11</div>
+        <div><strong>Tinggi Pohon:</strong> 3</div>
+        <div><strong>Akar:</strong> 50</div>
+      </div>
+      <pre>Preorder  : [50, 30, 20, 10, 25, 40, 35, 70, 60, 80, 75]
+Inorder   : [10, 20, 25, 30, 35, 40, 50, 60, 70, 75, 80]
+Postorder : [10, 25, 20, 35, 40, 30, 60, 75, 80, 70, 50]</pre>
+    </section>
+
+    <section id="p3">
+      <h2>Modul P3 — Logika Proposisi (<code>src/proposisi.py</code>)</h2>
+      <p>Evaluasi tabel kebenaran implikasi <code>p -&gt; q</code> dan kesesuaian hitung tangan:</p>
+      <table>
+        <thead>
+          <tr><th>Baris</th><th>p</th><th>q</th><th>p -&gt; q (Hitung Tangan)</th><th>p -&gt; q (Program)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>True</td><td>True</td><td>True</td><td>True</td><td>Cocok</td></tr>
+          <tr><td>2</td><td>True</td><td>False</td><td>False</td><td>False</td><td>Cocok</td></tr>
+          <tr><td>3</td><td>False</td><td>True</td><td>True</td><td>True</td><td>Cocok</td></tr>
+          <tr><td>4</td><td>False</td><td>False</td><td>True</td><td>True</td><td>Cocok</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Catatan demo: Hukum De Morgan (<code>-(p /\ q) == (-p / -q)</code>) bernilai <code>True</code>, tautologi, dan kontradiksi terverifikasi.</p>
+    </section>
+
+    <section id="analisis">
+      <h2>Analisis Sensitivitas &amp; Keterbatasan</h2>
+      <ul>
+        <li><strong>Struktur pohon:</strong> penyisipan berurutan berpotensi membuat pohon tidak seimbang (tinggi mendekati <code>n - 1</code>).</li>
+        <li><strong>Skala tabel kebenaran:</strong> jumlah baris tumbuh eksponensial (<code>2^n</code>) saat variabel proposisi bertambah.</li>
+        <li><strong>Verifikasi lokal:</strong> jalankan <code>python -m unittest discover -s tests</code> sebelum sidang.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
